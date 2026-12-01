@@ -1,0 +1,125 @@
+/* China Food Trip 2027 — shared styles. Mobile-first, works offline once loaded. */
+:root {
+  --ink: #1f1a17;
+  --muted: #6b625c;
+  --paper: #fbf8f3;
+  --card: #ffffff;
+  --line: #e7dfd4;
+  --red: #b3261e;
+  --red-soft: #f6e3e1;
+  --jade: #2f6b58;
+  --jade-soft: #e2efe9;
+  --gold: #a8741a;
+  --gold-soft: #f7ecd6;
+  --radius: 12px;
+  --cjk: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f1ebe4; --muted: #b3a89e; --paper: #171412; --card: #221e1b; --line: #3a332e;
+    --red: #ef7b72; --red-soft: #3a2220; --jade: #7cc4a9; --jade-soft: #1d2f29;
+    --gold: #e0b25c; --gold-soft: #352b18;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, var(--cjk), sans-serif;
+}
+a { color: var(--red); }
+.zh { font-family: var(--cjk); }
+
+/* Nav */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; gap: .25rem; align-items: center; overflow-x: auto; padding: .5rem 1rem; scrollbar-width: none; }
+.top .brand { font-weight: 700; margin-right: .5rem; white-space: nowrap; color: var(--ink); text-decoration: none; }
+.top .brand span { color: var(--red); }
+.top nav a {
+  white-space: nowrap; text-decoration: none; color: var(--muted);
+  padding: .35rem .65rem; border-radius: 999px; font-size: .92rem;
+}
+.top nav a[aria-current="page"] { background: var(--red); color: #fff; }
+
+main.wrap, .wrap { max-width: 880px; margin: 0 auto; padding: 0 1rem; }
+main.wrap { padding-bottom: 4rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 1.6rem 0 .3rem; }
+h2 { font-size: 1.3rem; margin: 2.2rem 0 .6rem; padding-top: .4rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.05rem; margin: 1.4rem 0 .4rem; }
+.lede { color: var(--muted); margin-top: 0; font-size: 1.05rem; }
+small, .muted { color: var(--muted); }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1rem 1.1rem; margin: .8rem 0;
+}
+.grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.stat .k { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.stat .v { font-size: 1.35rem; font-weight: 700; }
+.stat .s { font-size: .85rem; color: var(--muted); }
+
+.note, .warn, .tip {
+  border-radius: var(--radius); padding: .75rem 1rem; margin: .9rem 0; border-left: 4px solid;
+}
+.note { background: var(--gold-soft); border-color: var(--gold); }
+.warn { background: var(--red-soft); border-color: var(--red); }
+.tip  { background: var(--jade-soft); border-color: var(--jade); }
+
+.tag {
+  display: inline-block; font-size: .72rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px;
+  background: var(--line); color: var(--ink); vertical-align: middle; margin-left: .25rem;
+}
+.tag.red { background: var(--red-soft); color: var(--red); }
+.tag.jade { background: var(--jade-soft); color: var(--jade); }
+.tag.gold { background: var(--gold-soft); color: var(--gold); }
+
+table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+th, td { text-align: left; padding: .5rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+.table-scroll { overflow-x: auto; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Day cards */
+.day { position: relative; padding-left: 1.1rem; border-left: 3px solid var(--line); margin: 1.2rem 0; }
+.day::before {
+  content: ""; position: absolute; left: -8px; top: .35rem; width: 13px; height: 13px; border-radius: 50%;
+  background: var(--red);
+}
+.day.travel::before { background: var(--jade); }
+.day .when { font-size: .8rem; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: .05em; }
+.day.travel .when { color: var(--jade); }
+.day h3 { margin: .1rem 0 .4rem; }
+.day ul { margin: .3rem 0; padding-left: 1.1rem; }
+.day li { margin: .2rem 0; }
+
+/* Food list */
+.dish { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; padding: .55rem 0; border-bottom: 1px dashed var(--line); }
+.dish:last-child { border-bottom: 0; }
+.dish .name { font-weight: 600; }
+.dish .zh { font-size: 1.05rem; color: var(--red); text-align: right; }
+.dish .why { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
+
+/* Show-the-driver chips: big Chinese text */
+.show { font-family: var(--cjk); font-size: 1.25rem; font-weight: 600; }
+
+/* Checklist */
+.check { list-style: none; padding: 0; margin: 0; }
+.check li { display: flex; gap: .65rem; align-items: flex-start; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.check input { margin-top: .3rem; width: 1.1rem; height: 1.1rem; accent-color: var(--jade); flex: none; }
+.check label { flex: 1; }
+.check .due { font-size: .78rem; color: var(--gold); font-weight: 600; white-space: nowrap; }
+.check li.done label { color: var(--muted); text-decoration: line-through; }
+.progress { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; margin: .4rem 0 1rem; }
+.progress > div { height: 100%; background: var(--jade); width: 0; transition: width .3s; }
+
+footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 2rem 1rem; }
+
+@media print {
+  .top { position: static; }
+  .top nav { display: none; }
+  body { background: #fff; color: #000; }
+}
